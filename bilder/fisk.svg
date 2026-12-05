@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect x="0" y="0" width="400" height="300" fill="#ffffff" data-c="#bfe6f5" class="r bg" data-r="bg" />
+<path d="M0 255 Q100 240 200 252 Q300 264 400 248 L400 300 L0 300 Z" fill="#ffffff" stroke="#2b2a33" stroke-width="8" stroke-linejoin="round" data-c="#f2d59b" class="r" data-r="0" />
+<path d="M60 256 Q40 200 62 150 Q80 110 70 78 Q104 120 90 170 Q80 210 88 256 Z" fill="#ffffff" stroke="#2b2a33" stroke-width="8" stroke-linejoin="round" data-c="#5bb36a" class="r" data-r="1" />
+<path d="M330 254 Q316 212 340 176 Q358 150 350 118 Q380 150 368 190 Q358 222 362 254 Z" fill="#ffffff" stroke="#2b2a33" stroke-width="8" stroke-linejoin="round" data-c="#4a9e5c" class="r" data-r="2" />
+<path d="M262 150 L334 98 Q318 150 334 202 Z" fill="#ffffff" stroke="#2b2a33" stroke-width="8" stroke-linejoin="round" data-c="#f08a3c" class="r" data-r="3" />
+<path d="M150 110 Q186 58 242 106 Z" fill="#ffffff" stroke="#2b2a33" stroke-width="8" stroke-linejoin="round" data-c="#f08a3c" class="r" data-r="4" />
+<path d="M168 188 Q186 250 240 190 Z" fill="#ffffff" stroke="#2b2a33" stroke-width="8" stroke-linejoin="round" data-c="#f08a3c" class="r" data-r="5" />
+<ellipse cx="190" cy="150" rx="86" ry="52" fill="#ffffff" stroke="#2b2a33" stroke-width="8" stroke-linejoin="round" data-c="#ffb347" class="r" data-r="6" />
+<path d="M206 100 Q190 150 206 200 Q232 150 220 100 Z" fill="#ffffff" stroke="#2b2a33" stroke-width="8" stroke-linejoin="round" data-c="#ffd27a" class="r" data-r="7" />
+<circle cx="136" cy="136" r="15" fill="#ffffff" stroke="#2b2a33" stroke-width="8" stroke-linejoin="round" data-c="#ffffff" class="r" data-r="8" />
+<circle cx="132" cy="137" r="6" fill="#2b2a33" />
+<path d="M107 162 Q116 170 126 162" fill="none" stroke="#2b2a33" stroke-width="7" stroke-linecap="round" />
+<circle cx="96" cy="96" r="9" fill="#ffffff" stroke="#2b2a33" stroke-width="6" data-c="#e8f7fc" class="r" data-r="9" stroke-linejoin="round" />
+<circle cx="80" cy="62" r="12" fill="#ffffff" stroke="#2b2a33" stroke-width="6" data-c="#e8f7fc" class="r" data-r="10" stroke-linejoin="round" />
+<circle cx="102" cy="28" r="8" fill="#ffffff" stroke="#2b2a33" stroke-width="6" data-c="#e8f7fc" class="r" data-r="11" stroke-linejoin="round" />
+</svg>

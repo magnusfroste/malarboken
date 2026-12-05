@@ -1,0 +1,11 @@
+{
+  "name": "Målarboken med Kotten",
+  "short_name": "Målarboken",
+  "lang": "sv",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fdf6ee",
+  "theme_color": "#c2477a",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

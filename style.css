@@ -1,0 +1,256 @@
+/* Målarboken med Kotten. iPad first; everything scales with the screen. */
+:root {
+  --bg: #fdf6ee;
+  --ink: #2b2633;
+  --brand: #c2477a;
+  --brand-dark: #8e2d57;
+  --right: #23845f;
+  --wrong: #b5651d;
+  --glow: #f4b400;
+  --card: #ffffff;
+  --edge: #ead9c6;
+  --unit: clamp(14px, 2.4vmin, 24px);
+  --blob: clamp(72px, 9.4vmin, 88px);
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: var(--unit);
+  color: var(--ink);
+  background: var(--bg);
+  touch-action: manipulation;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+}
+img { -webkit-user-drag: none; user-select: none; }
+.app {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--unit) * 0.5);
+  padding: calc(8px + env(safe-area-inset-top)) calc(var(--unit) * 0.8 + env(safe-area-inset-right))
+           calc(var(--unit) * 0.7 + env(safe-area-inset-bottom)) calc(var(--unit) * 0.8 + env(safe-area-inset-left));
+  max-width: 1300px;
+  margin: 0 auto;
+}
+/* Kotten, Skolappar's home button, floats in the top left corner: the bar starts to the right of it,
+   and the bar is 80 px high, so whatever comes below starts under Kotten's corner. */
+.bar { display: flex; align-items: center; gap: calc(var(--unit) * 0.6); min-height: calc(80px - 8px); padding-left: max(0px, calc(88px - var(--unit) * 0.8)); flex: none; }
+.spacer { flex: 1; }
+.pips { display: flex; gap: 0.4em; align-items: center; }
+.pips[hidden] { display: none; }
+.pip { width: 1.5em; height: 1.5em; border-radius: 50%; border: 0.16em solid #d9c3ad; background: #fff; display: grid; place-items: center; font-size: 1em; color: #fff; line-height: 1; }
+.pip.full { background: var(--glow); border-color: #c98f00; color: #6b4a00; }
+.pip.now { border-color: var(--brand); box-shadow: 0 0 0 0.15em #c2477a44; }
+
+.screen { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--unit); text-align: center; min-height: 0; }
+.screen[hidden] { display: none; }
+
+button { font: inherit; color: inherit; border: 0; cursor: pointer; touch-action: manipulation; background: none; padding: 0; }
+button:focus-visible { outline: 0.2em solid var(--brand); outline-offset: 0.15em; }
+button[hidden] { display: none !important; }
+.icon-button { width: 60px; height: 60px; flex: none; border-radius: 50%; font-size: 1.5em; background: var(--card); box-shadow: 0 2px 6px rgb(0 0 0 / 0.15); }
+.icon-button[hidden] { display: none; }
+.kotten-talk { flex: none; border-radius: 50%; }
+.kotten-talk img { display: block; width: 100%; }
+.kotten-talk.hop { animation: hop 0.5s ease-out; }
+
+/* ---- start ---- */
+#start { overflow-y: auto; justify-content: safe center; padding-bottom: var(--unit); }
+.hello { display: flex; align-items: center; gap: var(--unit); text-align: left; }
+.hello .kotten-talk { width: clamp(84px, 14vmin, 130px); }
+h1 { margin: 0; font-size: 1.9em; line-height: 1.05; color: var(--brand-dark); }
+h1 span { display: block; font-size: 0.62em; font-weight: 600; color: var(--ink); opacity: 0.75; }
+.trains { margin: 0.35em 0 0; font-size: 0.8rem; opacity: 0.7; }
+.specials { display: grid; grid-template-columns: 1fr 1fr; gap: var(--unit); width: min(100%, 52em); }
+.special {
+  display: flex; align-items: center; justify-content: center; gap: 0.6em; min-height: 96px;
+  padding: 0.5em 1em; border-radius: 1.4em; background: var(--card); box-shadow: 0 0.3em 0 var(--edge), 0 0.4em 1em rgb(0 0 0 / 0.06);
+  font-weight: 700; font-size: 1.15em;
+}
+.special:active { transform: translateY(0.15em); box-shadow: 0 0.12em 0 var(--edge); }
+.wish-tile { background: #fff4d6; box-shadow: 0 0.3em 0 #ecd39a, 0 0.4em 1em rgb(0 0 0 / 0.06); }
+.wish-tile img { width: clamp(56px, 9vmin, 84px); }
+.dots { display: flex; gap: 0.2em; }
+.dots i { width: 1.1em; height: 1.1em; border-radius: 50%; border: 0.12em solid #0003; }
+.frame-icon { font-size: 2.2em; line-height: 1; }
+.special-name b { font-weight: 600; opacity: 0.7; }
+.pictures { display: grid; grid-template-columns: repeat(5, 1fr); gap: calc(var(--unit) * 0.8); width: min(100%, 52em); }
+.picture-tile {
+  aspect-ratio: 4 / 3; border-radius: 1.2em; background: var(--card); padding: 0.4em;
+  box-shadow: 0 0.3em 0 var(--edge), 0 0.4em 1em rgb(0 0 0 / 0.05); min-height: 72px;
+}
+.picture-tile img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.picture-tile:active { transform: translateY(0.15em); box-shadow: 0 0.12em 0 var(--edge); }
+.stars { margin: 0; font-size: 1.4em; color: #d49a00; letter-spacing: 0.05em; min-height: 1em; }
+.adult { margin: 0 auto; max-width: 40rem; width: 100%; text-align: left; background: #fff; border-radius: 14px; padding: 0.4rem 1rem; box-shadow: 0 1px 4px rgba(0,0,0,.08); font-size: 0.9rem; line-height: 1.45; user-select: text; -webkit-user-select: text; }
+.adult summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; gap: 0.5em; list-style: none; }
+.adult summary::-webkit-details-marker { display: none; }
+.adult summary::before { content: '▸'; transition: transform 0.2s; }
+.adult[open] summary::before { transform: rotate(90deg); }
+.adult p, .adult ul { margin: 0.5rem 0; }
+.adult li { margin: 0.25rem 0; }
+.today { background: #fff4d6; border-radius: 10px; padding: 0.5rem 0.7rem; }
+.link { text-decoration: underline; color: var(--brand-dark); min-height: 44px; font-size: 0.9rem; }
+.version { margin: 0; font-size: 0.75rem; opacity: 0.6; }
+
+@media (max-width: 700px) {
+  .pictures { grid-template-columns: repeat(3, 1fr); }
+  .specials { gap: calc(var(--unit) * 0.7); }
+  .special { min-height: 84px; flex-direction: column; gap: 0.2em; padding: 0.4em; font-size: 1em; }
+  .wish-tile img { width: 52px; }
+  .wish-tile .dots { display: none; }
+  .frame-icon { font-size: 2em; }
+  h1 { font-size: 1.6em; }
+}
+
+/* ---- painting ---- */
+#paint { flex-direction: row; align-items: stretch; gap: var(--unit); }
+.sheet {
+  flex: 1; min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center;
+  background: var(--card); border-radius: 1.4em; padding: calc(var(--unit) * 0.5);
+  box-shadow: 0 0.3em 0 var(--edge), 0 0.5em 1.2em rgb(0 0 0 / 0.06);
+}
+.sheet svg { width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+.sheet svg * { pointer-events: none; }
+.sheet svg .r { pointer-events: fill; transition: fill 0.25s, stroke 0.25s; }
+.sheet svg .r.s { pointer-events: stroke; }
+.sheet svg .r.blink { animation: blink 0.9s ease-in-out infinite alternate; }
+.sheet svg .r.s.blink { animation: blink-line 0.9s ease-in-out infinite alternate; }
+.sheet svg .line.blink { stroke: #d48a00; }
+.sheet svg .flash { animation: flash 0.35s ease-in-out 3; }
+
+.tools { flex: none; width: calc(var(--blob) * 3 + var(--unit) * 1.4); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--unit) * 0.7); }
+.coach { display: flex; align-items: center; gap: 0.5em; width: 100%; justify-content: center; }
+.kotten-talk.small { width: clamp(72px, 10vmin, 92px); padding: 0.2em; background: var(--card); box-shadow: 0 0.2em 0 var(--edge); }
+.bubble { margin: 0; font-size: 0.8em; line-height: 1.3; opacity: 0.8; text-align: left; flex: 1; min-width: 0; }
+/* the bubble keeps its size whatever it says, so the picture never moves under a finger */
+#paint .bubble { height: 5.2em; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; align-self: center; }
+#paint .coach { width: 100%; }
+.palette { display: grid; gap: calc(var(--unit) * 0.5); justify-content: center; }
+.palette.full { grid-template-columns: repeat(3, var(--blob)); }
+.palette.few { display: flex; flex-wrap: wrap; gap: var(--unit); }
+.blob {
+  position: relative; width: var(--blob); height: var(--blob); border-radius: 50%;
+  background: var(--c, #fff); border: 0.2em solid rgb(0 0 0 / 0.22);
+  box-shadow: inset 0 -0.35em 0 rgb(0 0 0 / 0.12), 0 0.2em 0.4em rgb(0 0 0 / 0.12);
+  transition: transform 0.12s;
+}
+.blob svg { width: 70%; height: 70%; display: block; margin: auto; }
+.blob.tool { background: var(--card); }
+.blob.tool:disabled { opacity: 0.35; cursor: default; }
+.blob:active { transform: scale(0.94); }
+.blob.chosen { transform: scale(1.08); outline: 0.22em solid var(--ink); outline-offset: 0.18em; }
+.mark { position: absolute; right: -0.35em; top: -0.35em; width: 1.7em; height: 1.7em; border-radius: 50%; display: none; place-items: center; font-weight: 800; font-size: 0.9em; color: #fff; background: var(--ink); }
+.blob.chosen .mark { display: grid; }
+.blob.chosen .mark::after { content: '✓'; }
+.blob.wrong { opacity: 0.4; animation: shake 0.4s; }
+.blob.wrong .mark { display: grid; background: var(--wrong); }
+.blob.wrong .mark::after { content: '✗'; }
+.blob.right .mark { display: grid; background: var(--right); }
+.blob.right .mark::after { content: '✓'; }
+.blob.glow { outline: 0.3em dashed var(--glow); outline-offset: 0.25em; animation: pulse 0.6s ease-in-out infinite alternate; }
+.palette.nudge .blob { animation: shake 0.45s; }
+.done-button {
+  width: 100%; min-height: 80px; border-radius: 99px; background: var(--right); color: #fff; font-size: 2.2em; font-weight: 800;
+  box-shadow: 0 0.12em 0 #155c41;
+}
+.done-button:active { transform: translateY(0.08em); }
+
+/* Kotten's wishes: few, big colours and Kotten with a bigger bubble */
+.tools.wishing { --blob: clamp(84px, 13vmin, 120px); width: clamp(220px, 28vw, 320px); }
+.tools.wishing .coach { flex-direction: column; }
+.tools.wishing .kotten-talk.small { width: clamp(90px, 16vmin, 150px); }
+.tools.wishing .bubble { text-align: center; flex: none; width: 100%; font-size: 0.9em; }
+
+/* upright screens: the picture on top, the tools below */
+@media (orientation: portrait) {
+  #paint { flex-direction: column; }
+  .tools { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; width: 100%; }
+  #paint .coach { width: auto; }
+  #paint .bubble { flex: none; width: 13em; }
+  .palette.full { grid-template-columns: repeat(6, var(--blob)); }
+  .done-button { width: calc(var(--blob) * 1.4); min-height: var(--blob); }
+  .tools.wishing { width: 100%; flex-wrap: nowrap; }
+  .tools.wishing .coach { flex-direction: row; }
+  .tools.wishing .kotten-talk.small { width: clamp(80px, 13vh, 130px); }
+  .tools.wishing .bubble { text-align: left; width: 15em; }
+}
+/* phones held upright: four colours a row */
+@media (orientation: portrait) and (max-width: 600px) {
+  .tools { display: grid; grid-template-columns: 1fr auto; gap: 0.6em; }
+  .coach { justify-content: flex-start; }
+  .palette { grid-column: 1 / -1; }
+  .palette.full { grid-template-columns: repeat(4, var(--blob)); gap: 0.45em 0.6em; }
+  .done-button { width: 110px; min-height: 72px; grid-row: 1; grid-column: 2; }
+  #paint .bubble { width: auto; flex: 1; font-size: 0.75em; }
+  #paint .coach { width: 100%; }
+  .tools.wishing { display: flex; flex-direction: column; }
+  .tools.wishing .palette.few { gap: 0.8em; }
+  .tools.wishing { --blob: clamp(80px, 22vw, 100px); }
+  .tools.wishing .palette.n4 { display: grid; grid-template-columns: repeat(2, var(--blob)); }
+}
+/* narrow screens: the bar holds 🏠, the stars of a round, 🗣️ and 🔊 beside Kotten's corner */
+@media (max-width: 600px) {
+  .bar { gap: 6px; }
+  .bar .icon-button { width: 56px; height: 56px; font-size: 1.35em; }
+  .pips { gap: 3px; font-size: 0.75em; }
+  .pip { width: 16px; height: 16px; border-width: 2px; font-size: 10px; }
+}
+
+/* ---- my pictures ---- */
+#gallery { justify-content: flex-start; }
+.gallery-head { display: flex; align-items: center; gap: var(--unit); }
+.kotten.mini { width: clamp(64px, 10vmin, 96px); }
+#gallery .bubble { font-size: 0.9em; max-width: 18em; }
+.gallery-grid { flex: 1; min-height: 0; overflow-y: auto; width: min(100%, 60em); display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--unit); align-content: start; padding: 0.3em; }
+.gallery-grid.empty { display: flex; justify-content: center; align-items: center; }
+.empty-hint { font-size: 2.4em; opacity: 0.6; }
+.painting { aspect-ratio: 4 / 3; border-radius: 1em; background: var(--card); padding: 0.35em; box-shadow: 0 0.25em 0 var(--edge); }
+.painting img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.view-frame { flex: 1; min-height: 0; width: 100%; display: flex; justify-content: center; align-items: center; background: var(--card); border-radius: 1.4em; padding: var(--unit); box-shadow: 0 0.3em 0 var(--edge); }
+.view-frame img { max-width: 100%; max-height: 100%; height: 100%; width: 100%; object-fit: contain; }
+.view-buttons, .end-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--unit); flex: none; }
+
+.primary, .secondary {
+  min-height: 76px; min-width: 76px; padding: 0.4em 1.2em; border-radius: 99px;
+  font-size: 1.5em; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 0.4em;
+}
+.primary { color: #fff; background: var(--brand); box-shadow: 0 0.22em 0 var(--brand-dark); }
+.secondary { background: var(--card); box-shadow: 0 0.22em 0 var(--edge); }
+.secondary.confirm { background: #f8e0d0; outline: 0.15em solid var(--wrong); }
+.primary span, .secondary span { font-size: 0.75em; }
+.primary:active, .secondary:active { transform: translateY(0.12em); }
+
+/* ---- Kotten cheers ---- */
+.hero { display: flex; align-items: center; justify-content: center; gap: calc(var(--unit) * 1.5); flex-wrap: wrap; min-height: 0; }
+.cheer { position: relative; width: clamp(150px, 30vmin, 300px); aspect-ratio: 1; }
+.cheer img { width: 100%; display: block; position: relative; animation: hop 0.8s ease-out 2; }
+.burst { position: absolute; inset: 0; pointer-events: none; }
+.burst span { position: absolute; left: 50%; top: 50%; font-size: 1.8em; animation: burst 1.3s ease-out both; }
+.burst .drop { width: 0.9em; height: 0.9em; border-radius: 50%; border: 0.1em solid #0003; }
+.saved { width: clamp(200px, 40vmin, 420px); aspect-ratio: 4 / 3; background: var(--card); border-radius: 1em; padding: 0.4em; box-shadow: 0 0.3em 0 var(--edge), 0 0.6em 1.4em rgb(0 0 0 / 0.1); transform: rotate(-2deg); }
+.saved[hidden] { display: none; }
+.saved img { width: 100%; height: 100%; object-fit: contain; display: block; }
+@media (orientation: portrait) { .saved { width: min(80vw, 420px); } }
+
+.spark { position: fixed; z-index: 60; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; border: 2px solid #0002; pointer-events: none; animation: spark 0.65s ease-out forwards; }
+
+@keyframes burst { from { transform: translate(-50%, -50%) scale(0.2); opacity: 0; } 30% { opacity: 1; } to { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1); opacity: 1; } }
+@keyframes spark { to { transform: translate(var(--dx), var(--dy)) scale(0.4); opacity: 0; } }
+@keyframes shake { 20% { transform: translateX(-0.3em) rotate(-3deg); } 60% { transform: translateX(0.3em) rotate(3deg); } }
+@keyframes pulse { from { opacity: 0.6; } to { opacity: 1; } }
+@keyframes hop { 30% { transform: translateY(-12%) rotate(-4deg); } 60% { transform: translateY(0) rotate(3deg); } }
+@keyframes blink { from { fill: #ffffff; } to { fill: #ffe27a; } }
+@keyframes blink-line { from { stroke: #ffffff; } to { stroke: #ffe27a; } }
+@keyframes flash { 50% { stroke: #f4b400; stroke-width: 12; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .sheet svg .r.blink { fill: #ffe9a0; }
+  .sheet svg .r.s.blink { stroke: #ffe9a0; }
+  .sheet svg .line.blink { stroke-dasharray: 10 8; }
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect x="0.0" y="0.0" width="300.0" height="300.0" fill="#ffffff" class="r bg" data-r="bg" data-c="#fdf8ec" /><g transform="translate(18 18) scale(0.88)" stroke="#2b2233" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+<path d="M196 262c40 0 58-30 48-60-6-18-24-22-30-10" fill="none" stroke-width="16" stroke="#2b2233" />
+<path d="M196 262c40 0 58-30 48-60-6-18-24-22-30-10" fill="none" stroke-width="7" stroke="#ffffff" data-c="#f29a3a" class="r s" data-r="0" />
+<path d="M92 262c-8-40 0-90 30-112h44c30 22 40 70 32 112z" fill="#ffffff" stroke="#2b2a33" stroke-width="6" data-c="#f29a3a" class="r" data-r="1" stroke-linejoin="round" />
+<path d="M120 190c10 4 22 4 32 0M118 220c12 4 26 4 38 0" fill="none" stroke="#2b2a33" />
+<path d="M90 60l14 44 36-18z" fill="#ffffff" stroke="#2b2a33" stroke-width="6" data-c="#f29a3a" class="r" data-r="2" stroke-linejoin="round" /><path d="M194 60l-14 44-36-18z" fill="#ffffff" stroke="#2b2a33" stroke-width="6" data-c="#f29a3a" class="r" data-r="3" stroke-linejoin="round" />
+<circle cx="142" cy="112" r="54" fill="#ffffff" stroke="#2b2a33" stroke-width="6" data-c="#f29a3a" class="r" data-r="4" stroke-linejoin="round" />
+<path d="M98 66l10 30 18-10zM186 66l-10 30-18-10z" fill="#ffffff" stroke-width="6" stroke="#2b2a33" data-c="#f7c6b8" class="r" data-r="5" stroke-linejoin="round" />
+<circle cx="122" cy="106" r="8" fill="#2b2233" stroke-width="0" /><circle cx="162" cy="106" r="8" fill="#2b2233" stroke-width="0" />
+<path d="M136 124h12l-6 7z" fill="#ffffff" stroke-width="6" stroke="#2b2a33" data-c="#e07a8a" class="r" data-r="6" stroke-linejoin="round" />
+<path d="M142 131v6M142 137c-6 6-12 6-16 2M142 137c6 6 12 6 16 2" fill="none" stroke-width="4" stroke="#2b2a33" />
+<path d="M98 126l-26-4M98 134l-24 6M186 126l26-4M186 134l24 6" fill="none" stroke-width="4" stroke="#2b2a33" />
+<ellipse cx="118" cy="262" rx="20" ry="9" fill="#ffffff" stroke="#2b2a33" stroke-width="6" data-c="#f29a3a" class="r" data-r="7" stroke-linejoin="round" /><ellipse cx="170" cy="262" rx="20" ry="9" fill="#ffffff" stroke="#2b2a33" stroke-width="6" data-c="#f29a3a" class="r" data-r="8" stroke-linejoin="round" /></g></svg>

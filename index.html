@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- On skolappar.org Kotten, Skolappar's home button, floats at the top left: the 80 × 80 px there stay
+       empty (style.css, .bar). -->
+  <title>Målarboken med Kotten – måla, fyll och lär dig färgerna</title>
+  <meta name="description" content="En målarbok för förskolan: tryck för att fylla med färg eller måla med fingret. Kotten säger färgerna, önskar sig en blå fisk och sparar dina bilder.">
+  <meta name="theme-color" content="#c2477a">
+  <meta name="skolappar:version" content="1.0.0">
+  <meta name="skolappar:updated" content="2026-12-05">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <header class="bar">
+      <button class="icon-button" id="home" type="button" aria-label="Tillbaka till bilderna" hidden>🏠</button>
+      <div class="pips" id="pips" role="progressbar" aria-label="Hur många önskningar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" hidden></div>
+      <span class="spacer"></span>
+      <button class="icon-button" id="speak" type="button" aria-label="Säg det igen">🗣️</button>
+      <button class="icon-button" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+
+    <!-- Start: Kotten, the pictures to paint, Kotten's wishes and the gallery – nothing to read -->
+    <section class="screen" id="start">
+      <div class="hello">
+        <button class="kotten-talk" id="hello" type="button" aria-label="Kotten säger hej"><img src="kotten/hej.svg" alt="Kotten vinkar"></button>
+        <div>
+          <h1>Målarboken <span>med Kotten</span></h1>
+          <p class="trains">Tränar: färg, form och finmotorik – skapande i Lpfö 18</p>
+        </div>
+      </div>
+      <div class="specials">
+        <button class="special wish-tile" id="wish" type="button" aria-label="Kotten vill ha – hjälp Kotten med färgerna">
+          <img src="kotten/granskar.svg" alt="">
+          <span class="dots" aria-hidden="true"><i style="background:#1e64d2"></i><i style="background:#e53935"></i><i style="background:#fdd835"></i></span>
+          <span class="special-name">Kotten vill ha …</span>
+        </button>
+        <button class="special gallery-tile" id="gallery-open" type="button" aria-label="Mina bilder">
+          <span class="frame-icon" aria-hidden="true">🖼️</span>
+          <span class="special-name">Mina bilder <b id="gallery-count"></b></span>
+        </button>
+      </div>
+      <div class="pictures" id="pictures"></div>
+      <p class="stars" id="best" aria-live="polite"></p>
+      <details class="adult" id="adult">
+        <summary>För vuxna</summary>
+        <p class="today" id="today"></p>
+        <p><b>Vad barnet gör:</b> målar tio bilder – en fisk, en bil, ett hus, en katt, en nalle, en fjäril, Kottens skog, en blomma, en snögubbe och en dinosaurie. Ett tryck fyller en yta med färg; att dra med fingret (eller musen) målar med en tjock pensel som håller sig innanför linjerna. Det finns suddgummi, ångra och en bock för ”klar”: då jublar Kotten och bilden sparas i ”Mina bilder”, där den kan målas vidare eller tas bort. Kotten säger namnet på varje färg.</p>
+        <p><b>Kotten vill ha …</b> är en lek med fem önskningar: ”Kotten vill ha en blå fisk.” Barnet väljer färgen bland två till fyra och målar där det blinkar. Fel färg kostar ingenting – Kotten säger det igen, och efter två försök visar Kotten. Det blir fler färger att välja bland när det går bra.</p>
+        <p><b>Lpfö 18:</b> förskolan ska ge varje barn förutsättningar att utveckla sin förmåga att skapa och uttrycka sig i bild och form – att använda färg och form, och att uppleva lust att skapa. Barnet övar också finmotorik och sin förmåga att uttrycka och använda begrepp – här färgernas namn.</p>
+        <p><b>Prata om det tillsammans:</b></p>
+        <ul>
+          <li>Fråga om bilden: ”Varför blev fisken lila? Finns det lila fiskar?” Det finns inget fel sätt att måla.</li>
+          <li>Leta färger runt omkring er: ”Kan du hitta något som är grönt som granen?”</li>
+          <li>Titta i ”Mina bilder” tillsammans och låt barnet berätta om en bild – eller måla samma bild igen på papper.</li>
+        </ul>
+        <p>Allt läses upp av Kotten och bilderna visar vad barnet ska göra – barnet behöver inte kunna läsa. Ingen tid och inga poäng att förlora.</p>
+        <p><b>Gratis – ingen reklam, inga köp, inget sparas utanför enheten.</b> Inga konton och inga uppgifter om barnet. Målningarna (högst 30), hur långt barnet kommit och dagens sammanfattning sparas bara på den här enheten.</p>
+        <p><button class="link" id="forget" type="button">Ta bort allt som sparats på enheten</button></p>
+        <p>Röst: OmniVoice (k2-fsa, CC BY-NC). Built with Higgs Materials licensed from Boson AI USA, Inc., Copyright Boson AI USA, Inc., All Rights Reserved and Meta Llama 3 licensed under the Meta Llama 3 Community License, Copyright Meta Platforms, Inc., All Rights Reserved.</p>
+        <p>Kotten är Skolappars figur. Bilderna är ritade för appen (Shipholm) och gjorda om till målarbilder.</p>
+      </details>
+      <p class="version" id="version"></p>
+      <p class="version">Röst: OmniVoice · CC BY-NC</p>
+    </section>
+
+    <!-- Painting: the picture, and the palette with the tools -->
+    <section class="screen" id="paint" hidden>
+      <div class="sheet" id="sheet"></div>
+      <div class="tools" id="tools">
+        <div class="coach">
+          <button class="kotten-talk small" id="coach" type="button" aria-label="Kotten säger det igen"><img id="kotten" src="kotten/vantar.svg" alt="Kotten"></button>
+          <p class="bubble" id="bubble" aria-live="polite"></p>
+        </div>
+        <div class="palette" id="palette"></div>
+        <button class="done-button" id="finish" type="button" aria-label="Klar – spara bilden">✓</button>
+      </div>
+    </section>
+
+    <!-- My pictures: what was painted, on this device only -->
+    <section class="screen" id="gallery" hidden>
+      <div class="gallery-head">
+        <img class="kotten mini" src="kotten/gillar.svg" alt="Kotten">
+        <p class="bubble" id="gallery-text"></p>
+      </div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </section>
+
+    <!-- One painting, big: paint on or delete -->
+    <section class="screen" id="view" hidden>
+      <div class="view-frame"><img id="view-img" alt="Din målning"></div>
+      <div class="view-buttons">
+        <button class="primary" id="view-paint" type="button" aria-label="Måla vidare">🖌️ <span>Måla vidare</span></button>
+        <button class="secondary" id="view-delete" type="button" aria-label="Ta bort bilden">🗑️</button>
+        <button class="secondary" id="view-back" type="button" aria-label="Tillbaka till mina bilder">🖼️</button>
+      </div>
+    </section>
+
+    <!-- Kotten cheers: a painting saved, or a round of wishes done -->
+    <section class="screen" id="done" hidden>
+      <div class="hero">
+        <div class="cheer"><img src="kotten/jublar.svg" alt="Kotten jublar"><div class="burst" id="burst" aria-hidden="true"></div></div>
+        <div class="saved" id="saved" hidden><img id="saved-img" alt="Din målning"></div>
+      </div>
+      <p class="stars" id="result"></p>
+      <div class="end-buttons">
+        <button class="primary" id="again" type="button" aria-label="En gång till">↻ <span>En gång till</span></button>
+        <button class="primary" id="more" type="button" aria-label="Måla en bild till">🖌️ <span>Måla en till</span></button>
+        <button class="secondary" id="to-gallery" type="button" aria-label="Mina bilder">🖼️</button>
+        <button class="secondary" id="back" type="button" aria-label="Tillbaka till bilderna">🏠</button>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
